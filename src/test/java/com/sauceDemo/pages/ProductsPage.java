@@ -1,5 +1,6 @@
 package com.sauceDemo.pages;
 
+import com.sauceDemo.utilities.BrowserUtils;
 import com.sauceDemo.utilities.Driver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -24,6 +25,7 @@ public class ProductsPage extends BasePage {
         return sortedItemsList.get(0).getText();
     }
     public void addItemWithName(String itemName){
+        BrowserUtils.waitFor(2);
         Driver.get().findElement(By.
                 xpath("//*[.='"+itemName+"']/ancestor::*[@*='inventory_item_description']//button")).click();
     }
